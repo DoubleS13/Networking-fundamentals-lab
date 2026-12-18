@@ -1,5 +1,6 @@
 # Networking-fundamentals-lab
 Start of my networking knowledge, recording all improvements and techniques learned. 
+
 Week 1 Lab: How Networks Talk (IPv4, DHCP, DNS & Packet Analysis)
 
 Date: December 18, 2026
@@ -15,22 +16,22 @@ Summary of Concepts Covered
 Break & Fix Case Study: Simulated DNS Resolution Outage
 
 
-1. The Symptom
+The Symptom
 
 Web browsers failed to load any websites by domain name (e.g., bbc.co.uk), displaying connection/name-resolution errors despite the device remaining connected to the local Wi-Fi router (192.168.1.1).
 
-2. Diagnostic Steps
+Diagnostic Steps
 
 To isolate whether the failure was caused by local network disconnection, internet routing, or DNS name resolution, I ran targeted command-line checks and packet captures:
 • Tested Raw IP Connectivity (ping 8.8.8.8): 4/4 packets succeeded with 0% loss, proving Layer 2/3 local connectivity, Default Gateway routing, and ISP internet access were working normally.
 • Tested Domain Name Resolution (nslookup bbc.co.uk): Request timed out (DNS request timed out), proving the issue was strictly isolated to translating domain names into IPs.
 • Inspected Interface Configuration (ipconfig /all) & Wireshark (dns filter): Confirmed the active Wi-Fi adapter was statically pointed to an unreachable DNS server IP (192.0.2.1) and observed repeated unanswered outbound DNS queries on UDP port 53 in Wireshark.
 
-3. Root Cause
+Root Cause
 
 The active network adapter's IPv4 DNS server assignment had been manually overridden to a non-routable documentation IP (192.0.2.1) instead of receiving a valid resolver from the router via DHCP.
 
-4. Resolution & Verification
+Resolution & Verification
 
 1. Reverted DNS server assignment in Windows 11 Network Properties back to Automatic (DHCP).
 2. Cleared stale local resolver entries using ipconfig /flushdns.
