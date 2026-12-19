@@ -42,7 +42,5 @@ The active network adapter's IPv4 DNS server assignment had been manually overri
 Resolution & Verification
 
 1. Reverted DNS server assignment in Windows 11 Network Properties back to Automatic (DHCP).
-
-
 2. Cleared stale local resolver entries using ipconfig /flushdns.
 3. Verified recovery by running nslookup bbc.co.uk (successfully returned authoritative IPv4/IPv6 records) and confirming normal browser page loads.
